@@ -3,14 +3,14 @@ import os
 MEMBERS_FILE = os.path.join("data", "members.txt")
 PAYMENTS_FILE = os.path.join("data", "payments.txt")
 
+
 def _ensure_data_folder():
     os.makedirs("data", exist_ok=True)
 
+
 def load_members():
     """
-    Load all members.
-    If the file does not exist, start with empty list (first-day test).
-    If the file contains rubbish, skip bad lines and tell the user politely.
+    This function loads all members. If the file does not exist, it starts with an empty list.
     """
     _ensure_data_folder()
     members = []
@@ -25,13 +25,14 @@ def load_members():
         with open(MEMBERS_FILE, "r", encoding="utf-8") as f:
             for line in f:
                 name = line.strip()
-                if name:                     # ignore empty lines if found
+                if name:  # ignore empty lines if found
                     members.append(name)
     except Exception:
         print("Something is wrong with the members file. Starting with an empty list.")
         members = []
 
     return members
+
 
 def save_members(members):
     """Write the whole list of members back to the file."""
@@ -40,11 +41,10 @@ def save_members(members):
         for name in members:
             f.write(name + "\n")
 
+
 def load_payments():
     """
-    Load all payments.
-    Each payment is stored as: name|amount|month
-    Example line: James|7000|January 2026
+    Load all payments. Each payment is stored as: name|amount|month
     """
     _ensure_data_folder()
     payments = []
@@ -63,17 +63,14 @@ def load_payments():
                 parts = line.split("|")
                 if len(parts) == 3:
                     name, amount, month = parts
-                    payments.append({
-                        "name": name,
-                        "amount": amount,
-                        "month": month
-                    })
+                    payments.append({"name": name, "amount": amount, "month": month})
                 # if a line is rubbish, I simply skip it here
     except Exception:
         print("Something is wrong with the payments file. Starting with an empty list.")
         payments = []
 
     return payments
+
 
 def save_payments(payments):
     """Write all payments back to the file."""
@@ -82,3 +79,4 @@ def save_payments(payments):
         for p in payments:
             line = f"{p['name']}|{p['amount']}|{p['month']}\n"
             f.write(line)
+

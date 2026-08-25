@@ -5,8 +5,7 @@ DIARY_FILE = os.path.join("data", "diary.txt")
 
 def write_diary(message):
     """
-    Always add a new line at the bottom of the diary.
-    Never delete old lines.
+    This function always adds a new line at the bottom of the diary, never deleting old lines.
     """
     # Make sure the data folder exists
     os.makedirs("data", exist_ok=True)
